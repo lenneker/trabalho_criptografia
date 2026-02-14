@@ -1,0 +1,4 @@
+#!/bin/bash
+
+cc -g troca-permutacao.c
+./a.out

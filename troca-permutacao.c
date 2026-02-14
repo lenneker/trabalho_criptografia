@@ -1,69 +1,63 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#define DIVISOR 4
-#define TAMANHO_MENSAGEM_CRIPTOGRAFADA 64
-#define TAMANHO_MENSAGEM_ORIGINAL 16
+#define DIVISOR 10
+#define TAMANHO_MENSAGEM_CRIPTOGRAFADA 512
+#define TAMANHO_MENSAGEM_ORIGINAL 256
+#define TAMANHO_TABELA_ASCII 128
 
-int matrixRandomicaDeCaracteres ();
-int dividirMensagem();
-int mensagemFinal();
+int main()
+{
 
+  printf("Criando matrix randomica:");
 
-int main() {
-  //matrixRandomicaDeCaracteres();
-  printf("Chamando o Dividir Mensagem\n");
-  //char mensagemCriptografada[TAMANHO_MENSAGEM_CRIPTOGRAFADA];
-  //dividirMensagem(); 
+  // Cria uma matrix com 128 números que representará uma tabela ASC II com valores de caracteres diferentes.
+  int matrixRandomica[TAMANHO_TABELA_ASCII];
 
-
-
-
-//Cria uma matrix com 256 números que representará uma tabela ASC II com valores de caracteres diferentes.
-//int matrixRandomicaDeCaracteres (){
-  int matrixRandomica[TAMANHO_MENSAGEM_ORIGINAL];
-
-  for (int i = 0; i < TAMANHO_MENSAGEM_ORIGINAL; i++) {     // fill matrixRandomica
+  for (int i = 0; i < TAMANHO_TABELA_ASCII; i++)
+  { // fill matrixRandomica
     matrixRandomica[i] = i;
-            printf("%d,", matrixRandomica[i]);
-        }
-        printf("\n done with population \n");
-        printf("here is the final matrixRandomica\n");
+    printf("%d,", matrixRandomica[i]);
+  }
+  printf("\n done with population \n");
+  printf("here is the final matrixRandomica\n");
 
-  for (int i = 0; i < TAMANHO_MENSAGEM_ORIGINAL; i++) {    // shuffle matrixRandomica
-            int temp = matrixRandomica[i];
-            int randomIndex = rand() % TAMANHO_MENSAGEM_ORIGINAL;
+  for (int i = 0; i < TAMANHO_TABELA_ASCII; i++)
+  { // shuffle matrixRandomica
+    int temp = matrixRandomica[i];
+    int randomIndex = rand() % TAMANHO_TABELA_ASCII;
 
-            matrixRandomica[i]           = matrixRandomica[randomIndex];
-            matrixRandomica[randomIndex] = temp;
-        }
+    matrixRandomica[i] = matrixRandomica[randomIndex];
+    matrixRandomica[randomIndex] = temp;
+  }
 
+  for (int i = 0; i < TAMANHO_TABELA_ASCII; i++)
+  {
+    printf("%d,", matrixRandomica[i]);
+  }
+  printf("\n");
 
-  for (int i = 0; i < TAMANHO_MENSAGEM_ORIGINAL; i++) {    // print matrixRandomica
-            printf("%d,",matrixRandomica[i]);
-        }
-        printf("\n");
-
-//  return 0;
-//}
-
-
-//int dividirMensagem(){
   int posicoesMensagemOriginal[DIVISOR];
   int posicoesMensagemCriptografada[DIVISOR];
 
-  // Cria
-  for(int x = 0; x < DIVISOR ; x++){
-    posicoesMensagemOriginal[x] = TAMANHO_MENSAGEM_ORIGINAL/DIVISOR * x;
+  for (int x = 0; x < DIVISOR; x++)
+  {
+    posicoesMensagemOriginal[x] = TAMANHO_MENSAGEM_ORIGINAL / DIVISOR * x;
   }
-  for(int x = 0; x < DIVISOR ; x++){
+  printf("\nPosicoes mensagem original: ");
+  for (int x = 0; x < DIVISOR; x++)
+  {
     printf("%d - ", posicoesMensagemOriginal[x]);
   }
-  
-  for(int x = 0; x < DIVISOR ; x++){
-    posicoesMensagemCriptografada[x] = TAMANHO_MENSAGEM_CRIPTOGRAFADA/DIVISOR * x;
+
+  for (int x = 0; x < DIVISOR; x++)
+  {
+    posicoesMensagemCriptografada[x] = TAMANHO_MENSAGEM_CRIPTOGRAFADA / DIVISOR * x;
   }
-  for(int x = 0; x < DIVISOR ; x++){
+  printf("\nPosicoes mensagem Criptografada: ");
+
+  for (int x = 0; x < DIVISOR; x++)
+  {
     printf("%d - ", posicoesMensagemCriptografada[x]);
   }
 
@@ -71,104 +65,125 @@ int main() {
 
   char mensagemOriginal[TAMANHO_MENSAGEM_ORIGINAL]; // Buffer to store the input
   char mensagemCriptografada[TAMANHO_MENSAGEM_CRIPTOGRAFADA];
-    printf("Mensagem original não criptografada: ");
+  printf("Mensagem original não criptografada: ");
 
-    // Read a line from standard input
-    if (fgets(mensagemOriginal, sizeof(mensagemOriginal), stdin) != NULL) {
-        printf("Você digitou: %s", mensagemOriginal);
-    } else {
-        printf("Error reading input.\n");
-    }
+  // Read a line from standard input
+  if (fgets(mensagemOriginal, sizeof(mensagemOriginal), stdin) != NULL)
+  {
+    printf("Você digitou: %s", mensagemOriginal);
+  }
+  else
+  {
+    printf("Error reading input.\n");
+  }
 
   int x = 0;
   int y = 1;
   int w = 0;
   int z = 0;
 
-while (y < DIVISOR) {
+  printf("\nA mensagem será criptografada: \n");
 
-    while(x < posicoesMensagemOriginal[y] ){
-    //printf("X=%d\nY=%d\n",x,y);
-    int posicao = mensagemOriginal[x];
-    mensagemCriptografada[x] = matrixRandomica[posicao];
-    printf("%c - ", mensagemCriptografada[x]);
-    x++;
-  }
-    printf("Fim do while x\n");
+  while (y < DIVISOR)
+  {
 
-    while(x + z < posicoesMensagemCriptografada[y]){
-    //printf("X=%d\nY=%d\nZ=%d\n",x,y,z);
-    mensagemCriptografada[x + z] = 'A';
-    printf("%c - ", mensagemCriptografada[x + z]);
-    z++;
-  }
-
-    printf("Fim do while x + z\n");
-  y++;
-
-  if (y == DIVISOR) {
-    while(x < TAMANHO_MENSAGEM_ORIGINAL) {
-      //printf("X=%d\nY=%d\n",x,y);
+    while (x < posicoesMensagemOriginal[y])
+    {
       int posicao = mensagemOriginal[x];
-      mensagemCriptografada[x] = matrixRandomica[posicao];
-      //mensagemCriptografada[x] = mensagemOriginal[x];;
-      printf("%c - ", mensagemCriptografada[x]);
-
+      mensagemCriptografada[x + z] = matrixRandomica[posicao];
       x++;
     }
 
-        printf("Fim do while x interno\n");
+    while (x + z < posicoesMensagemCriptografada[y])
+    {
+      mensagemCriptografada[x + z] = rand() % 128;
+      z++;
+    }
 
+    y++;
 
-    while(x + z < TAMANHO_MENSAGEM_CRIPTOGRAFADA ){
-    //printf("X=%d\nY=%d\nZ=%d\n",x,y,z);
-    mensagemCriptografada[x + z] = 'B';
-    printf("%c - ", mensagemCriptografada[x + z]);
-    
+    if (y == DIVISOR)
+    {
+      while (x < TAMANHO_MENSAGEM_ORIGINAL)
+      {
+        int posicao = mensagemOriginal[x];
+        mensagemCriptografada[x + z] = matrixRandomica[posicao];
+        x++;
+      }
+
+      while (x + z < TAMANHO_MENSAGEM_CRIPTOGRAFADA)
+      {
+        mensagemCriptografada[x + z] = rand() % 128;
+        z++;
+      }
+    }
+  }
+
+  printf("\nMensagem criptgrafada:\n");
+
+  for (x = 0; x < TAMANHO_MENSAGEM_CRIPTOGRAFADA; x++)
+  {
+    printf("%c", mensagemCriptografada[x]);
+  }
+
+  printf("\nA mensagem agora sera descriptografada\n");
+
+  char mensagemDescriptografada[TAMANHO_MENSAGEM_ORIGINAL];
+
+  x = 0;
+  y = 0;
+  z = 0;
+
+  // Agora a mensagem será discriptografada
+  while (x < DIVISOR && y < TAMANHO_MENSAGEM_CRIPTOGRAFADA)
+  {
+
+    char charToFind = mensagemCriptografada[y];
+    int foundIndex = -1; // Initialize to -1 to indicate not found
+
+    for (int i = 0; i < sizeof(matrixRandomica) / sizeof(matrixRandomica[0]); i++)
+    {
+      if (matrixRandomica[i] == charToFind)
+      {
+        foundIndex = i;
+        break; // Exit loop once found
+      }
+    }
+
+    mensagemDescriptografada[z] = foundIndex;
+    y++;
+    z++;
+
+    if (x < (DIVISOR - 1) && z == posicoesMensagemOriginal[x + 1])
+    {
+      x++;
+      y = posicoesMensagemCriptografada[x];
+    }
+  }
+
+  while (z < TAMANHO_MENSAGEM_ORIGINAL)
+  {
+
+    char charToFind = mensagemCriptografada[y];
+    int foundIndex = -1; // Initialize to -1 to indicate not found
+
+    for (int i = 0; i < sizeof(matrixRandomica) / sizeof(matrixRandomica[0]); i++)
+    {
+      if (matrixRandomica[i] == charToFind)
+      {
+        foundIndex = i;
+        break; // Exit loop once found
+      }
+    }
+
+    mensagemDescriptografada[z] = foundIndex;
+    y++;
     z++;
   }
 
-          printf("Fim do while y interno\n");
+  printf("Mensagem Descriptografada: %s", mensagemDescriptografada);
 
-        
-  mensagemCriptografada[TAMANHO_MENSAGEM_CRIPTOGRAFADA -1 ] = 0;
-}
+  printf("\nFim do programa\n");
 
-}
-  for(x = 0; x < TAMANHO_MENSAGEM_CRIPTOGRAFADA; x++ ){
-  printf("%c - ", mensagemCriptografada[x]);
-  }
-
-printf("A mensagem agora sera descriptografada\n");
-
-char mensagemDescriptografada[TAMANHO_MENSAGEM_ORIGINAL];
-y = 1;
-x = 0;
-z = 0
-// Agora a mensagem será discriptografada
-  whie( x < posicoesMensagemOriginal[y] ){
-
-  char charToFind = mensagemCriptografada[x];
-  int foundIndex = -1; // Initialize to -1 to indicate not found
-
-    for (int i = 0; i < sizeof(myArray) / sizeof(myArray[0]); i++) {
-      if (myArray[i] == charToFind) {
-          foundIndex = i;
-          break; // Exit loop once found
-      }
-    }
-    mensagemDescriptografada[x] = i;
-    x++
-    if (x == posicoesMensagemOriginal[y]){
-      y ++;
-    }
-
-  }
-/*
-  char charToFind = mensagemCriptografada;
-  mensagemDescriptografada[x] = 
-}
-*/
-  
   return 0;
 }
